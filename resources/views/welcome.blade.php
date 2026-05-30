@@ -527,7 +527,7 @@
             <h2 class="section-title">How Molemi Link Works</h2>
             <div class="two-paths">
                 <!-- Farmer Path -->
-                <div class="path-card farmer animate d1">
+                <div class="path-card farmer animate d1" id="how-to-register">
                     <span class="path-badge">🌾 For Farmers</span>
                     <h3 class="path-title">Sell Your Produce via SMS</h3>
                     <p class="path-desc">No smartphone needed. Works on any basic phone with SMS.</p>
@@ -618,9 +618,8 @@
             </div>
             <div class="footer-col">
                 <h4>For Farmers</h4>
-                <a href="{{ route('browse') }}">How to Register</a>
-                <a href="{{ route('browse') }}">Browse Buyers</a>
-                <a href="{{ route('browse') }}">SMS Commands</a>
+                <a href="#how-to-register">How to Register</a>
+                
             </div>
             <div class="footer-col">
                 <h4>For Buyers</h4>
@@ -630,8 +629,8 @@
             </div>
             <div class="footer-col">
                 <h4>Support</h4>
-                <a href="{{ route('browse') }}">📞 68322</a>
-                <a href="mailto:support@molemilink.co.bw">support@molemilink.co.bw</a>
+                <a href="">📞 68322</a>
+                
             </div>
         </div>
         <div class="footer-bottom">
@@ -641,11 +640,42 @@
     </div>
 </footer>
 
-<script>
+
+
+    <script>
     (function() {
         console.log("Molemi Link loaded — Farmers: 68322 | Buyers: /browse");
     })();
+
+    // Smooth scroll for all anchor links + fix sticky header offset
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            var targetId = this.getAttribute('href').slice(1);
+            var target   = document.getElementById(targetId);
+            if (!target) return;
+
+            e.preventDefault();
+
+            // Account for sticky header height
+            var headerHeight = document.querySelector('.site-header')?.offsetHeight ?? 0;
+            var targetTop    = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+
+            // Force element visible before scrolling (in case animation hasn't fired)
+            target.style.opacity  = '1';
+            target.style.transform = 'none';
+
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+
+            // Briefly highlight the card
+            target.style.transition = 'box-shadow 0.3s ease';
+            target.style.boxShadow  = '0 0 0 3px #2B5E2B55';
+            setTimeout(function() {
+                target.style.boxShadow = '';
+            }, 1800);
+        });
+    });
 </script>
+
 </body>
 </html>
 

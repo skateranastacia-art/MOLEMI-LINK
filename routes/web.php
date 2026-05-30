@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\SMSController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ContactController; 
+Use App\Http\Controllers\NotificationController; 
 
 /*
 =====================================================
@@ -14,10 +17,31 @@ Route::view('/', 'welcome')->name('home');
 
 /*
 =====================================================
+NOTIFICATIONS
+=====================================================
+*/
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications',       [App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{id}/read', [App\Http\Controllers\NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::post('/notifications/read-all',  [App\Http\Controllers\NotificationController::class, 'markAllRead'])->name('notifications.readAll');
+});
+
+// routes/web.php
+Route::post('/notifications/{id}/reply', [NotificationController::class, 'reply'])->name('notifications.reply');
+
+
+/*
+=====================================================
 PUBLIC MARKETPLACE
 =====================================================
 */
-Route::get('/browse', [App\Http\Controllers\SMSController::class, 'browse'])->name('browse');
+Route::get('/browse', [ProductController::class, 'browse'])->name('browse');
+
+
+Route::post('/contact-farmer', [App\Http\Controllers\ContactController::class, 'send'])
+    ->name('contact.farmer')
+    ->middleware('auth');
+
 
 /*
 =====================================================

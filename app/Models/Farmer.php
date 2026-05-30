@@ -17,10 +17,13 @@ class Farmer extends Model
         'pin',
     ];
 
+    //Hide pin from any JSON serialization
+    protected $hidden = ['pin'];    
+
     /**
      * Get the produce listings for this farmer.
      */
-    public function listings()
+    public function produceListings()
     {
         return $this->hasMany(ProduceListing::class, 'farmer_phone', 'phone');
     }
